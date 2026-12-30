@@ -35,16 +35,16 @@ extern "C" {
         }
     }
     auto distance = [&](int c1, int c2) {
-        double dx = a[c1][0] - a[c2][0];
-        double dy = a[c1][1] - a[c2][1];
+        float dx = a[c1][0] - a[c2][0];
+        float dy = a[c1][1] - a[c2][1];
         return sqroot(dx * dx + dy * dy);
     };
     int b = 0;
-    double dis, dx, dy;
+    float dis, dx, dy;
     vector<double> opt2(2);
     vector<double> opt3(4);
     vector<uint8_t> visited(500, 0);
-    double shor = 9007199254049;
+    float shor = 900719;
     int id = 0;
     int x1, x2, y1, y2;
     used.push_back(0);
@@ -68,12 +68,12 @@ extern "C" {
         b = id;
         visited[b] = 1;
         used.push_back(b);
-        shor = 9007199254049;
+        shor = 9007199;
     }
     bool improved = true;
     vector<int>::iterator it1, it2, it3;
     int u1, u2, v1, v2, w1, w2;
-    double dis1, dis2, dis3;
+    float dis1, dis2, dis3;
     while (improved) {
         improved = false;
         for (int i = 0; i < 497; i++) {
