@@ -2,12 +2,9 @@
 #include <emscripten.h>
 #else
 #define EMSCRIPTEN_KEEPALIVE
-#ifndef __EMSCRIPTEN__
-int main() {
-  solve();
-  return 0;
-}
 #endif
+
+#include <iostream>
 #include <vector>
 #include <algorithm>
 #include <cmath>
@@ -169,3 +166,11 @@ extern "C" {
   EMSCRIPTEN_KEEPALIVE int* get_used() { return tour_out; }
   EMSCRIPTEN_KEEPALIVE double get_total() { return total_dist; }
 }
+
+#ifndef __EMSCRIPTEN__
+int main() {
+  solve();
+  cout << "Total Distance: " << total_dist << "\n";
+  return 0;
+}
+#endif
