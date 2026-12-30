@@ -178,7 +178,7 @@ int main()
         dy = y2 - y1;
         total += sqrt(dx*dx + dy*dy);
     }
-    cout << total << "\n";
+    cout << "const total = " << total << ";\n";
     cout << "const pts = [";
     for (int i = 0; i < 500; i++)
         cout << "[" << a[i][0] << "," << a[i][1] << "]" << (i < 499 ? "," : "");
