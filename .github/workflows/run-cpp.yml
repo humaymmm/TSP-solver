@@ -1,0 +1,12 @@
+name: Run C++ TSP Solver
+on: [push]
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and Run
+        run: |
+          g++ -O3 main.cpp -o tsp
+          ./tsp
