@@ -16,15 +16,14 @@ using namespace std;
 int pts_flat[1000];
 int tour_out[500];
 double total_dist = 0.0;
-
-extern "C" {
-  EMSCRIPTEN_KEEPALIVE void solve() {
-    float sqroot(float num) {
+float sqroot(float num) {
       float halfx = 0.5f * num, y = bit_cast<float>(0x5f3759df - (bit_cast<uint32_t>(x) >> 1));
       y = y * (1.5f - halfx * y * y);
       y = y * (1.5f - halfx * y * y);
       return num * y;
-    }
+}
+extern "C" {
+  EMSCRIPTEN_KEEPALIVE void solve() {
     vector<vector<int>> a(500, vector<int>(2));
     vector<int> used;
     random_device rd;
