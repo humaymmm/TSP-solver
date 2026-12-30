@@ -29,7 +29,7 @@ jobs:
       - name: Compile C++ to WebAssembly
         run: |
           em++ -O3 -std=c++20 -msimd128 -mrelaxed-simd -ffast-math -flto main.cpp -o tsp.js \
-            -s EXPORTED_FUNCTIONS='["_solve","_get_pts","_get_use"]' \
+            -s EXPORTED_FUNCTIONS='["_solve","_get_pts"]' \
             -s EXPORTED_RUNTIME_METHODS='["HEAP32"]'
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
