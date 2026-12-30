@@ -23,14 +23,12 @@ float sqroot(float num) {
       return num * y;
 }
 extern "C" {
-    EMSCRIPTEN_KEEPALIVE int* get_pts() {
-        return pts_flat;
-    }
-
-    EMSCRIPTEN_KEEPALIVE int* get_use() {
-        return tour_out;
-    }
-
+  EMSCRIPTEN_KEEPALIVE int* get_pts() {
+    return pts_flat;
+  }
+  EMSCRIPTEN_KEEPALIVE int* get_use() {
+    return tour_out;
+  }
   EMSCRIPTEN_KEEPALIVE void solve() {
     vector<vector<int>> a(500, vector<int>(2));
     vector<int> used;
