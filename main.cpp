@@ -9,6 +9,8 @@
 #include <algorithm>
 #include <cmath>
 #include <random>
+#include <cstdint>
+#include <bit>
 using namespace std;
 
 int pts_flat[1000];
@@ -17,6 +19,12 @@ double total_dist = 0.0;
 
 extern "C" {
   EMSCRIPTEN_KEEPALIVE void solve() {
+    float sqroot(float num) {
+      float halfx = 0.5f * num, y = bit_cast<float>(0x5f3759df - (bit_cast<uint32_t>(x) >> 1));
+      y = y * (1.5f - halfx * y * y);
+      y = y * (1.5f - halfx * y * y);
+      return num * y;
+    }
     vector<vector<int>> a(500, vector<int>(2));
     vector<int> used;
     random_device rd;
@@ -30,7 +38,7 @@ extern "C" {
     auto distance = [&](int c1, int c2) {
         double dx = a[c1][0] - a[c2][0];
         double dy = a[c1][1] - a[c2][1];
-        return sqrt(dx * dx + dy * dy);
+        return sqroot(dx * dx + dy * dy);
     };
     int b = 0;
     double dis, dx, dy;
@@ -50,7 +58,7 @@ extern "C" {
                 x2 = a[i][0];
                 y1 = a[b][1];
                 y2 = a[i][1];
-                dis = sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
+                dis = sqroot((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
             }
             if (visited[i] == 1) continue;
             if (dis < shor) {
@@ -85,7 +93,7 @@ extern "C" {
                         x1 = a[used[k]][0]; y1 = a[used[k]][1];
                         x2 = a[used[k + 1]][0]; y2 = a[used[k + 1]][1];
                     }
-                    opt2[j >> 1] = sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)) + opt2[j >> 1];
+                    opt2[j >> 1] = sqroot((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)) + opt2[j >> 1];
                 }
                 if (opt2[0] - opt2[1] + 1e-09 < 0) {
                     reverse(used.begin() + i + 1, used.begin() + k + 1);
@@ -151,7 +159,7 @@ extern "C" {
         y2 = a[used[i + 1]][1];
         dx = x2 - x1;
         dy = y2 - y1;
-        total += sqrt(dx * dx + dy * dy);
+        total += sqroot(dx * dx + dy * dy);
     }
 
     total_dist = total;
