@@ -1,8 +1,8 @@
 #ifdef __EMSCRIPTEN__
+#include <emscripten.h>
 #else
 #define EMSCRIPTEN_KEEPALIVE
 #endif
-#include <emscripten.h>
 #include <vector>
 #include <algorithm>
 #include <cmath>
