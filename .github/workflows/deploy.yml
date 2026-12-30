@@ -1,0 +1,27 @@
+name: Build C++ Wasm & Deploy Pages
+on: [push]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mymindstorm/setup-emsdk@v14
+      - name: Compile C++ to WebAssembly
+        run: |
+          em++ -O3 main.cpp -o tsp.js \
+            -s EXPORTED_FUNCTIONS='["_solve","_get_pts","_get_used","_get_total"]' \
+            -s EXPORTED_RUNTIME_METHODS='["HEAP32"]'
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - id: deployment
+        uses: actions/deploy-pages@v4
