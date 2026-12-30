@@ -1,7 +1,4 @@
 // Paste the output of ./tsp below:
-const pts = [[10,20],[80,30],[90,85],[20,75]];
-const used = [0,1,2,3];
-
 const ctx = document.getElementById("c").getContext("2d");
 const scale = 5.8; // Scales 1..100 coordinates to fit 600x600 canvas
 
