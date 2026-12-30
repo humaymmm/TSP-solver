@@ -2,6 +2,11 @@
 #include <emscripten.h>
 #else
 #define EMSCRIPTEN_KEEPALIVE
+#ifndef __EMSCRIPTEN__
+int main() {
+  solve();
+  return 0;
+}
 #endif
 #include <vector>
 #include <algorithm>
