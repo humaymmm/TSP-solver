@@ -17,7 +17,7 @@ int pts_flat[1000];
 int tour_out[500];
 double total_dist = 0.0;
 float sqroot(float num) {
-      float halfx = 0.5f * num, y = bit_cast<float>(0x5f3759df - (bit_cast<uint32_t>(x) >> 1));
+      float halfx = 0.5f * num, y = bit_cast<float>(0x5f3759df - (bit_cast<uint32_t>(num) >> 1));
       y = y * (1.5f - halfx * y * y);
       y = y * (1.5f - halfx * y * y);
       return num * y;
